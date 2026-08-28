@@ -1,0 +1,11 @@
+fastapi
+uvicorn[standard]
+pydantic-ai
+groq
+pypdf
+python-multipart
+Pillow
+python-dotenv
+sqlmodel
+aiosqlite
+python-docx

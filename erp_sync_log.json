@@ -1,0 +1,188 @@
+[
+  {
+    "sync_id": "25a44b36-7a93-48a7-8b2c-be384ee9c4cf",
+    "timestamp": "2026-08-26T10:41:10.987354Z",
+    "payload": {
+      "statement_opening_balance": "0.55",
+      "statement_closing_balance": "-72.47",
+      "ledger_closing_balance": "616.28",
+      "adjusted_ledger_balance": "3013.43",
+      "is_balanced": false,
+      "matched_count": 0,
+      "discrepancies": [
+        {
+          "transaction_type": "UNRECORDED_DEPOSIT",
+          "amount": "2850",
+          "description": "Bank credit not in ledger: Payroll Direct Deposit - ACME Corp",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "142.35",
+          "description": "Bank debit not in ledger: Grocery Store Purchase - FreshMart",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "95.8",
+          "description": "Bank debit not in ledger: Electric Utility Bill Payment",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "64.2",
+          "description": "Bank debit not in ledger: Online Retail Purchase - MegaShop",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "UNRECORDED_DEPOSIT",
+          "amount": "150",
+          "description": "Bank credit not in ledger: Mobile Transfer from J. Doe",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "200",
+          "description": "Bank debit not in ledger: ATM Cash Withdrawal",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "88.5",
+          "description": "Bank debit not in ledger: Restaurant Payment - Bistro 99",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "UNMATCHED_BANK_FEE",
+          "amount": "12",
+          "description": "Bank debit not in ledger: Monthly Account Service Fee",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "UNRECORDED_DEPOSIT",
+          "amount": "694.81",
+          "description": "Ledger entry not cleared by bank: Payroll Deposit - HOTEL",
+          "source": "LEDGER"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "250.00",
+          "description": "Ledger entry not cleared by bank: Web Bill Payment - MASTERCARD",
+          "source": "LEDGER"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "300.00",
+          "description": "Ledger entry not cleared by bank: Web Bill Payment - AMEX",
+          "source": "LEDGER"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "29.08",
+          "description": "Ledger entry not cleared by bank: Interac Purchase - SUPERMARKET",
+          "source": "LEDGER"
+        },
+        {
+          "transaction_type": "UNRECORDED_DEPOSIT",
+          "amount": "500.00",
+          "description": "Ledger entry not cleared by bank: Uncleared Client Check",
+          "source": "LEDGER"
+        }
+      ],
+      "resolution_draft": "Subject: Action Required: Journal Entries for Recent Bank Reconciliation\n\nDear Accounting Team,\n\nPlease review the findings from our recent bank reconciliation. The bank closing balance stands at -$72.47, while the current adjusted ledger balance is $3,013.43. To accurately align our General Ledger (GL) cash account with the bank statement, we need to record several unbooked bank transactions.\n\nPlease post the following adjusting journal entries:\n\n1. INCREASES TO CASH (Debit Cash Account):\n- $2,850.00 \u2013 Unrecorded Payroll Direct Deposit (ACME Corp)\n- $150.00 \u2013 Unrecorded Mobile Transfer (J. Doe)\nTotal Cash Increase: $3,000.00\n\n2. DECREASES TO CASH (Credit Cash Account):\n- $142.35 \u2013 Grocery Purchase (FreshMart) [Debit: Supplies/Expense]\n- $95.80 \u2013 Electric Utility Payment [Debit: Utilities Expense]\n- $64.20 \u2013 Online Retail Purchase (MegaShop) [Debit: Office/General Expense]\n- $200.00 \u2013 ATM Cash Withdrawal [Debit: Petty Cash/Owner Draw/Expense]\n- $88.50 \u2013 Restaurant Payment (Bistro 99) [Debit: Meals & Entertainment]\n- $12.00 \u2013 Bank Service Fee [Debit: Bank Fees Expense]\nTotal Cash Decrease: $602.85\n\nNet GL Cash Adjustment: +$2,397.15\n\nNote on Outstanding Ledger Items (No GL entries required at this time):\nThe following items remain as valid reconciliation items (Deposits in Transit & Outstanding Checks) and should not be adjusted in the ledger unless determined to be invalid:\n- Deposits in Transit: Payroll Deposit - HOTEL ($694.81), Uncleared Client Check ($500.00)\n- Outstanding Payments: Web Bill Payment - MASTERCARD ($250.00), Web Bill Payment - AMEX ($300.00), Interac Purchase - SUPERMARKET ($29.08)\n\nPlease process these entries at your earliest convenience and confirm once the ledger has been updated.\n\nBest regards,\n\nCorporate Finance Team"
+    }
+  },
+  {
+    "sync_id": "0159710a-4bdf-4a90-ab9f-97bd5b0e2bd9",
+    "timestamp": "2026-08-26T10:41:32.798556Z",
+    "payload": {
+      "statement_opening_balance": "0.55",
+      "statement_closing_balance": "-72.47",
+      "ledger_closing_balance": "616.28",
+      "adjusted_ledger_balance": "3013.43",
+      "is_balanced": false,
+      "matched_count": 0,
+      "discrepancies": [
+        {
+          "transaction_type": "UNRECORDED_DEPOSIT",
+          "amount": "2850",
+          "description": "Bank credit not in ledger: Payroll Direct Deposit - ACME Corp",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "142.35",
+          "description": "Bank debit not in ledger: Grocery Store Purchase - FreshMart",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "95.8",
+          "description": "Bank debit not in ledger: Electric Utility Bill Payment",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "64.2",
+          "description": "Bank debit not in ledger: Online Retail Purchase - MegaShop",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "UNRECORDED_DEPOSIT",
+          "amount": "150",
+          "description": "Bank credit not in ledger: Mobile Transfer from J. Doe",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "200",
+          "description": "Bank debit not in ledger: ATM Cash Withdrawal",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "88.5",
+          "description": "Bank debit not in ledger: Restaurant Payment - Bistro 99",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "UNMATCHED_BANK_FEE",
+          "amount": "12",
+          "description": "Bank debit not in ledger: Monthly Account Service Fee",
+          "source": "BANK"
+        },
+        {
+          "transaction_type": "UNRECORDED_DEPOSIT",
+          "amount": "694.81",
+          "description": "Ledger entry not cleared by bank: Payroll Deposit - HOTEL",
+          "source": "LEDGER"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "250.00",
+          "description": "Ledger entry not cleared by bank: Web Bill Payment - MASTERCARD",
+          "source": "LEDGER"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "300.00",
+          "description": "Ledger entry not cleared by bank: Web Bill Payment - AMEX",
+          "source": "LEDGER"
+        },
+        {
+          "transaction_type": "OUTSTANDING_PAYMENT",
+          "amount": "29.08",
+          "description": "Ledger entry not cleared by bank: Interac Purchase - SUPERMARKET",
+          "source": "LEDGER"
+        },
+        {
+          "transaction_type": "UNRECORDED_DEPOSIT",
+          "amount": "500.00",
+          "description": "Ledger entry not cleared by bank: Uncleared Client Check",
+          "source": "LEDGER"
+        }
+      ],
+      "resolution_draft": "Subject: Action Required: Journal Entries for Recent Bank Reconciliation\n\nDear Accounting Team,\n\nPlease review the findings from our recent bank reconciliation. The bank closing balance stands at -$72.47, while the current adjusted ledger balance is $3,013.43. To accurately align our General Ledger (GL) cash account with the bank statement, we need to record several unbooked bank transactions.\n\nPlease post the following adjusting journal entries:\n\n1. INCREASES TO CASH (Debit Cash Account):\n- $2,850.00 \u2013 Unrecorded Payroll Direct Deposit (ACME Corp)\n- $150.00 \u2013 Unrecorded Mobile Transfer (J. Doe)\nTotal Cash Increase: $3,000.00\n\n2. DECREASES TO CASH (Credit Cash Account):\n- $142.35 \u2013 Grocery Purchase (FreshMart) [Debit: Supplies/Expense]\n- $95.80 \u2013 Electric Utility Payment [Debit: Utilities Expense]\n- $64.20 \u2013 Online Retail Purchase (MegaShop) [Debit: Office/General Expense]\n- $200.00 \u2013 ATM Cash Withdrawal [Debit: Petty Cash/Owner Draw/Expense]\n- $88.50 \u2013 Restaurant Payment (Bistro 99) [Debit: Meals & Entertainment]\n- $12.00 \u2013 Bank Service Fee [Debit: Bank Fees Expense]\nTotal Cash Decrease: $602.85\n\nNet GL Cash Adjustment: +$2,397.15\n\nNote on Outstanding Ledger Items (No GL entries required at this time):\nThe following items remain as valid reconciliation items (Deposits in Transit & Outstanding Checks) and should not be adjusted in the ledger unless determined to be invalid:\n- Deposits in Transit: Payroll Deposit - HOTEL ($694.81), Uncleared Client Check ($500.00)\n- Outstanding Payments: Web Bill Payment - MASTERCARD ($250.00), Web Bill Payment - AMEX ($300.00), Interac Purchase - SUPERMARKET ($29.08)\n\nPlease process these entries at your earliest convenience and confirm once the ledger has been updated.\n\nBest regards,\n\nCorporate Finance Team"
+    }
+  }
+]
