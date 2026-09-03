@@ -129,6 +129,14 @@ async def extract_candidate_profile(
         label = evidence.candidate_name if evidence.candidate_name and evidence.candidate_name != "Unknown Candidate" else candidate_label
         return CandidateProfile(candidate_label=label, **evidence.model_dump())
     except Exception as e:
-        print(f"Agent Execution Error (extract_candidate_profile): {e}")
-        logger.error("Candidate extraction failed: %s", e)
-        raise
+        error_msg = str(e).lower()
+        if "429" in error_msg or "rate limit" in error_msg:
+            logger.error("Rate limit exceeded for %s: %s", candidate_label, e)
+            raise RuntimeError("API Rate Limit exceeded (429). Please try again later.") from e
+        elif "json" in error_msg or "validation" in error_msg:
+            logger.error("JSON decode error for %s: %s", candidate_label, e)
+            raise RuntimeError("LLM failed to return valid JSON schema.") from e
+        else:
+            print(f"Agent Execution Error (extract_candidate_profile): {e}")
+            logger.error("Candidate extraction failed: %s", e)
+            raise

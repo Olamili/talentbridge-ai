@@ -75,15 +75,26 @@ async def screen_candidates(
             profile = await extract_candidate_profile(parsed_document, f"Candidate {index}")
             candidates.append(profile)
         except ValueError as error:
-            raise HTTPException(
-                status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                detail=f"Could not read '{filename}': {error}",
-            ) from error
+            logger.warning("Skipping '%s' due to parse error: %s", filename, error)
+            error_profile = CandidateProfile(
+                candidate_label=f"Candidate {index} (Error)",
+                candidate_name=filename,
+                professional_summary=f"Could not read PDF: {error}",
+                skills=[],
+                years_experience=0,
+                certifications=[]
+            )
+            candidates.append(error_profile)
         except Exception as error:
             logger.exception("Candidate extraction failed for %s", filename)
-            raise HTTPException(
-                status_code=status.HTTP_502_BAD_GATEWAY,
-                detail=f"The AI service could not extract evidence from '{filename}'. Try again or use demo mode.",
-            ) from error
+            error_profile = CandidateProfile(
+                candidate_label=f"Candidate {index} (Error)",
+                candidate_name=filename,
+                professional_summary=f"The AI service could not extract evidence. Error: {error}",
+                skills=[],
+                years_experience=0,
+                certifications=[]
+            )
+            candidates.append(error_profile)
 
     return RecruitmentScorer.build_response(job, candidates)

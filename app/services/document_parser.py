@@ -209,15 +209,22 @@ class DocumentParser:
                 "pypdf is required for PDF parsing. Run: pip install pypdf"
             ) from exc
 
-        pdf_stream = io.BytesIO(file_bytes)
-        reader = pypdf.PdfReader(pdf_stream)
-        page_count = len(reader.pages)
+        try:
+            pdf_stream = io.BytesIO(file_bytes)
+            reader = pypdf.PdfReader(pdf_stream)
+            if reader.is_encrypted:
+                raise ValueError("PDF is encrypted and cannot be parsed.")
+            
+            page_count = len(reader.pages)
 
-        # ── Step 1: attempt text extraction ──────────────────────────
-        text_parts: list[str] = []
-        for page in reader.pages:
-            page_text = page.extract_text() or ""
-            text_parts.append(page_text)
+            # ── Step 1: attempt text extraction ──────────────────────────
+            text_parts: list[str] = []
+            for page in reader.pages:
+                page_text = page.extract_text() or ""
+                text_parts.append(page_text)
+        except Exception as e:
+            logger.warning("PDF '%s' could not be parsed: %s", filename, e)
+            raise ValueError(f"Could not read PDF: {e}")
 
         full_text = "\n\n".join(text_parts).strip()
         _TEXT_THRESHOLD = 50  # characters; fewer → treat as image-based
@@ -241,6 +248,9 @@ class DocumentParser:
             filename, len(full_text), page_count,
         )
         data_uris = DocumentParser._render_pdf_pages_to_base64(reader, page_count)
+
+        if not data_uris and not full_text:
+            raise ValueError("PDF yielded no extractable text or images.")
 
         return ParsedDocument(
             filename=filename,
